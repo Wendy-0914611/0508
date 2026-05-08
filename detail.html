@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Playfair+Display:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#1a1c1c",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-primary-fixed": "#1b1b1b",
+                        "outline-variant": "#cfc4c5",
+                        "on-tertiary-container": "#838484",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-secondary-fixed": "#241a00",
+                        "on-secondary-container": "#745c00",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#4c4546",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#2f3131",
+                        "tertiary": "#000000",
+                        "surface-container-highest": "#e3e2e2",
+                        "primary-container": "#1b1b1b",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f4f3f3",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f1f0f0",
+                        "inverse-primary": "#c6c6c6",
+                        "on-secondary-fixed-variant": "#574500",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#1a1c1c",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#faf9f9",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "background": "#faf9f9",
+                        "surface-variant": "#e3e2e2",
+                        "secondary-container": "#fed65b",
+                        "surface-container-high": "#e9e8e8",
+                        "surface-dim": "#dadada",
+                        "surface": "#faf9f9",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface-container": "#efeeed",
+                        "primary": "#000000",
+                        "on-primary-fixed-variant": "#474747",
+                        "on-background": "#1a1c1c",
+                        "on-primary-container": "#848484",
+                        "secondary-fixed": "#ffe088",
+                        "primary-fixed": "#e2e2e2",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "secondary": "#735c00",
+                        "outline": "#7e7576",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#5e5e5e",
+                        "secondary-fixed-dim": "#e9c349"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "128px",
+                        "container-max": "1440px",
+                        "unit": "8px",
+                        "margin-edge": "64px",
+                        "gutter": "32px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Montserrat", "sans-serif"],
+                        "body-lg": ["Montserrat", "sans-serif"],
+                        "body-sm": ["Montserrat", "sans-serif"],
+                        "display-lg": ["Playfair Display", "serif"],
+                        "headline-md": ["Playfair Display", "serif"],
+                        "title-lg": ["Montserrat", "sans-serif"],
+                        "headline-xl": ["Playfair Display", "serif"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                        "title-lg": ["20px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .silk-grey-bg { background-color: #F5F5F5; }
+        .input-bottom-border { border-bottom: 1px solid #9E9E9E; }
+        .input-bottom-border:focus { border-bottom: 1px solid #D4AF37; outline: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-lg selection:bg-secondary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 z-50 w-full bg-surface/90 backdrop-blur-xl border-b border-surface-container transition-all duration-500 ease-in-out h-24 flex items-center">
+<div class="flex justify-between items-center w-full px-margin-edge max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<button class="text-primary hover:text-secondary transition-colors duration-300">
+<span class="material-symbols-outlined text-headline-md">menu</span>
+</button>
+<nav class="hidden md:flex gap-8">
+<a class="font-label-caps text-label-caps text-secondary border-b border-secondary" href="#">COLLECTIONS</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">ATELIER</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">STORY</a>
+</nav>
+</div>
+<a class="font-headline-md text-headline-md tracking-[0.2em] uppercase text-primary" href="/">L'ÉLÉGANCE</a>
+<div class="flex items-center gap-8">
+<button class="text-primary hover:text-secondary transition-colors duration-300">
+<span class="material-symbols-outlined text-headline-md">search</span>
+</button>
+<button class="text-primary hover:text-secondary transition-colors duration-300">
+<span class="material-symbols-outlined text-headline-md">shopping_bag</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-section-gap px-margin-edge max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Image Gallery -->
+<div class="lg:col-span-7 flex flex-col gap-8">
+<div class="aspect-[3/4] overflow-hidden bg-surface-container-low">
+<img alt="經典法式真絲襯衫" class="w-full h-full object-cover" data-alt="A cinematic, high-fashion photograph of a classic French silk shirt in pearl white, draped elegantly over a minimalist mannequin. The lighting is soft and diffused, highlighting the luxurious shimmer and delicate texture of the silk fabric. The background is a clean, bright atelier space with neutral grey tones, maintaining a quiet luxury aesthetic. The composition is focused and editorial, emphasizing the craftsmanship and fluid movement of the garment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjk1yVhhtIC7eNOt6qgrAeDxdvXB6zZWUXaPlw0xMrDjaRWuyM_93HfwHatebHBPejYc5SFiN8mUNI-_Ggu7XdloyAX3ILZhlk1dEcqZFO3wvoZl9-4rUeEj9jxj4rR70_T8WJ7WpcFZfE_OW9hla6RmJPqDTTOGyj3IOTW0DJfINiGnC9-ZX8VJEdKZBllBajM5Hilo2k-iSbbiJqpEfCOMSuG7tjP_L0whbYN6rZyiM0lQtdcND3uMsx0ev6Upu7BJLZC0xfa4c"/>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="aspect-[3/4] overflow-hidden bg-surface-container-low cursor-pointer border border-transparent hover:border-outline transition-all">
+<img class="w-full h-full object-cover" data-alt="Close-up shot of the pearl white silk shirt's collar and button detailing, showing the fine stitching and high-quality material in a bright minimalist setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ-GmzfhTJ3Kv5_HmJ9GVgNFMFT2vHv0qAr5LQoci2rZF1AAZkxm2CcucDNhvbuzvR-Zrif0RFRU90Hptp2TPiNTQ0SoeOG2AS-B2vfgC_oy_5ag6Z18Js4MabZJo_pjNCG4sZFFIshoc77nh012AnvdmQVLM97ym02CDVzMzeBMTGT8vL_X147jjoDMhuLR_GQckgoRk16fMF0r1t82bfTBTcnnwAWrJ6jRLiJpAuiZTCZTwqU6fcHWQ1ivoeqeoCxQ_yb_g_BJI"/>
+</div>
+<div class="aspect-[3/4] overflow-hidden bg-surface-container-low cursor-pointer border border-transparent hover:border-outline transition-all">
+<img class="w-full h-full object-cover" data-alt="Model wearing the classic French silk shirt, styled with tailored trousers in a bright, modern studio. The mood is sophisticated and effortless French elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvOrOoL8ElXuKlDMMiCifegWAba6lf-Uh53pX_jKVwIFDjz6yq45M2xaduyJXBGln3dJKvVHaBa7pkEIReOwLt2MbqRNfSJYf-BFL-TZmzZUitSzeokqSKRm8fZrThcWUd0XU8Gz9v8mS11B84QhdJpa9Prw6ZJJCNaVpUhYhxdrSb3_87OTkdSrOaqb_j1866wtsVTmU2S9ZV75jOY2bhiqzt_zDtbINzI4H2R8b3HcCRWBQWtECzO3GElkkajIpBh0ZasNMLQlg"/>
+</div>
+<div class="aspect-[3/4] overflow-hidden bg-surface-container-low cursor-pointer border border-transparent hover:border-outline transition-all">
+<img class="w-full h-full object-cover" data-alt="The silk shirt shown from the back, highlighting the clean lines and structured drape against a neutral, high-contrast studio backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjrUdV-qtrZSxUKQ_db7O1PDCuxwFsmam7ybqTUvTTJvMTrIfhRJR75tumeS4c8tEvtKLvqUjwZHGdx_tbVtueJyd7YTwf872-JmJEzIDnjFVG6MFSkluHHJ5lxoMZ0ZC7TWGiFtGzfj2y2GOeNLBUnMcGpRfMD7KIlumgeYzONV5YiUyb4PZ5Kjoat0Blu9Rr2rTJRqUOYEuNlIgPnVVJ0ck5SJ7G0rCU3nR4JQQTSm4TbqnTFAs6zZTX-yrPqU_BXvBfM5bDAR8"/>
+</div>
+<div class="aspect-[3/4] overflow-hidden bg-surface-container-low cursor-pointer border border-transparent hover:border-outline transition-all">
+<img class="w-full h-full object-cover" data-alt="Detail shot of the silk fabric cuff and the subtle sheen of the obsidian black version of the shirt, captured with moody yet clean lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTL82XYpq8aTZIebQRu2_dKiC56qaexXWkrWrMfenuo92GC2lAQdzzTmuZvmOykNZn_APcjHWcDJJb0RHsJ6oPc2BRo2bm9tuT1k-qRncPIcNKdU1oaY18t4h4ewsynWIYCu1PexekqVDemq3a4im-UkjOORg1SCQnvfbrguTzfkGIBJYfZHPi0t6BJXCuBrlmQ_dQ4jEVbllGjATg_-3hXqFAn2IUAXQQ3F9fI6lxvOAJAAurvJq3TzTCJCX-MYXUgdubdF7aRHM"/>
+</div>
+</div>
+</div>
+<!-- Product Info -->
+<div class="lg:col-span-5 flex flex-col gap-10">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant tracking-[0.2em] mb-4 block">ESSENTIELS DE L'ATELIER</span>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-2">經典法式真絲襯衫</h1>
+<div class="flex justify-between items-end">
+<p class="font-title-lg text-title-lg text-secondary">NT$ 5,800</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">SKU: LE-2024-S01</p>
+</div>
+</div>
+<!-- Color Selection -->
+<div>
+<p class="font-label-caps text-label-caps mb-4">顏色 / COLOR</p>
+<div class="flex gap-4">
+<button class="w-10 h-10 border border-primary p-0.5" title="珍珠白">
+<div class="w-full h-full bg-[#FFFFFF] border border-surface-container"></div>
+</button>
+<button class="w-10 h-10 border border-transparent hover:border-outline p-0.5" title="曜石黑">
+<div class="w-full h-full bg-[#1A1A1A]"></div>
+</button>
+<button class="w-10 h-10 border border-transparent hover:border-outline p-0.5" title="香檳金">
+<div class="w-full h-full bg-[#D4AF37]"></div>
+</button>
+</div>
+</div>
+<!-- Size Selection -->
+<div>
+<div class="flex justify-between items-center mb-4">
+<p class="font-label-caps text-label-caps">尺寸 / SIZE</p>
+<a class="font-body-sm text-body-sm text-on-surface-variant underline underline-offset-4 hover:text-primary transition-colors" href="#">尺寸指南</a>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-4 border border-outline font-label-caps text-label-caps hover:bg-primary hover:text-white transition-all">S</button>
+<button class="flex-1 py-4 border border-primary bg-primary text-white font-label-caps text-label-caps">M</button>
+<button class="flex-1 py-4 border border-outline font-label-caps text-label-caps hover:bg-primary hover:text-white transition-all">L</button>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center border border-outline w-32">
+<button class="px-4 py-2 hover:bg-surface-container">-</button>
+<span class="flex-1 text-center font-label-caps">1</span>
+<button class="px-4 py-2 hover:bg-surface-container">+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<button class="bg-primary text-white font-label-caps text-label-caps py-6 hover:opacity-90 transition-opacity">加入購物車</button>
+<button class="border border-primary text-primary font-label-caps text-label-caps py-6 hover:bg-primary hover:text-white transition-all">立即購買</button>
+</div>
+</div>
+<!-- Accordions -->
+<div class="flex flex-col border-t border-surface-container">
+<details class="group border-b border-surface-container py-6">
+<summary class="flex justify-between items-center list-none cursor-pointer">
+<span class="font-label-caps text-label-caps">商品描述</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="mt-4 text-on-surface-variant font-body-sm space-y-2">
+<p>承襲法式優雅的經典設計，這款真絲襯衫採用 100% 重磅真絲，呈現迷人的柔和光澤與無與倫比的親膚觸感。</p>
+<p>垂墜感極佳的剪裁，無論搭配西裝褲或是休閒單寧，皆能展現高級自信的職場魅力與私服品味。</p>
+</div>
+</details>
+<details class="group border-b border-surface-container py-6">
+<summary class="flex justify-between items-center list-none cursor-pointer">
+<span class="font-label-caps text-label-caps">材質與洗滌建議</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="mt-4 text-on-surface-variant font-body-sm">
+<p>材質：100% 重磅桑蠶絲 (Silk)</p>
+<ul class="list-disc list-inside mt-2">
+<li>建議乾洗以維持光澤與形狀</li>
+<li>如需手洗請使用中性絲綢洗滌劑</li>
+<li>避免陽光直射，通風處陰乾</li>
+<li>低溫蒸汽熨燙</li>
+</ul>
+</div>
+</details>
+<details class="group border-b border-surface-container py-6">
+<summary class="flex justify-between items-center list-none cursor-pointer">
+<span class="font-label-caps text-label-caps">配送與退貨須知</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="mt-4 text-on-surface-variant font-body-sm">
+<p>全館消費滿 NT$ 3,000 即享免費宅配服務。所有訂單將於 24 小時內處理，預計 3-5 個工作天送達。</p>
+<p class="mt-2">我們提供 7 天無條件退貨保障，商品需保持全新未剪標狀態。</p>
+</div>
+</details>
+</div>
+</div>
+</div>
+<!-- Recommendations -->
+<section class="mt-section-gap">
+<div class="flex justify-between items-end mb-12">
+<h2 class="font-headline-md text-headline-md">推薦搭配</h2>
+<a class="font-label-caps text-label-caps border-b border-primary pb-1" href="#">VIEW ALL</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Item 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] overflow-hidden silk-grey-bg mb-6">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Modern high-waisted wool trousers in charcoal grey, presented in a minimal editorial style with clean studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn4Arue_re0vuqFUsQs6A-8Oo4GabbgoabonhoZsTmeaLlsTTo5oIBa3aHHSOAHjcyi6pNn2JKoNEdfDHfQZptTfn_dr_L1o4tSoH-jJ0BTaJsk8_ljPoHYHi1uhybA9iAYf0qJ8oxsqUgzLLmbSAlpLp914sy-K6wj9fI09ZTppBAAAmwWWgtVrhhcD8eITlera74Hitc_RFfNBhtf49Ht74kFcoyJ5FZBZWL6DhPpNEQ0_kJnKEsoalJzXSZUvAOJ70-MNEPEqc"/>
+</div>
+<h3 class="font-title-lg text-body-lg mb-1">高腰修身羊毛西褲</h3>
+<p class="font-body-sm text-on-surface-variant">NT$ 4,200</p>
+</div>
+<!-- Item 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] overflow-hidden silk-grey-bg mb-6">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Luxury minimalist gold jewelry pieces arranged on a silk grey marble surface, with soft light-mode shadows creating a sense of quiet luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlJ2BdvPhplkI4RY93SCrP1sieYUtU0LM4uBwegRXKdAeSVQBh6Zz1scIoXrbhBMkK1S14qsYxccj_Ta6qtyA3uDjrDnwHc1Opy43tnOhIE0mUoqrEf7VJakmDYywJMJs5MiGVv4-1OSkcDb2mcUSofbR3oU1R7xYpBFeb5zg0JDSJ6LrNgS6A8CaGdq45Dgql6HEn-vovaRfvQCxrKmHq1tqWe2DcxRpDgsWAvM1PatpML2PnC9-tVARVxBhGII0bIn73_0xq2js"/>
+</div>
+<h3 class="font-title-lg text-body-lg mb-1">法式極簡 18K 金耳環</h3>
+<p class="font-body-sm text-on-surface-variant">NT$ 3,600</p>
+</div>
+<!-- Item 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] overflow-hidden silk-grey-bg mb-6">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Editorial fashion shot of a structured blazer in ivory white, featuring sharp shoulders and a clean, high-contrast silhouette against a light grey background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt0u60IXJmYamTis1eTSihjWRNuXvFpxDL5N8Y51sB6i5iRXJRBRqO7MnDMe-p_aeSZCU4b0FuHBCJBSKy2bEDuArMmqAanbcg1924mlCRSMA5F7LUzwlKWx5zuxczNg7gqDoa20uuN2xrtqIREKvOx4AQbhyAzRJHfF-pFl2wZMmOtt1aODjBTQSdpBh_QV4V1UbWTsoiptVA-PVfdm86qVWlEVJGWMSpG8IfGiFQ1dr3retp_or0btP9lVHdm4lSM5cwHnsGXpI"/>
+</div>
+<h3 class="font-title-lg text-body-lg mb-1">結構感羊絨西裝外套</h3>
+<p class="font-body-sm text-on-surface-variant">NT$ 9,800</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface border-t border-surface-container-high py-section-gap">
+<div class="max-w-container-max mx-auto px-margin-edge">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-24">
+<div class="md:col-span-2">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-8">L'ÉLÉGANCE</h2>
+<p class="font-body-sm text-on-surface-variant max-w-sm">追求極致純粹的法式美學，在繁瑣的世界中找尋那份優雅的克制。每一件單品都是對匠心精神的致敬。</p>
+</div>
+<div class="flex flex-col gap-4">
+<p class="font-label-caps text-label-caps text-primary mb-2">EXPLORE</p>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Collections</a>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Sustainability</a>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Atelier</a>
+</div>
+<div class="flex flex-col gap-4">
+<p class="font-label-caps text-label-caps text-primary mb-2">SERVICE</p>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact</a>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Shipping</a>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Returns</a>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-8 border-t border-surface-container pt-8">
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 L'ÉLÉGANCE PARIS. CRAFTED WITH RESTRAINT.</p>
+<div class="flex gap-8">
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">mail</span></a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
